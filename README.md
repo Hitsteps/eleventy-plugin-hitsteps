@@ -11,16 +11,10 @@ plans bill after day seven unless you cancel before the trial ends.
 
 ## Install
 
-From npm (once published):
+Install from npm in your Eleventy project:
 
 ```sh
 npm install eleventy-plugin-hitsteps
-```
-
-Until then, from the sealed local tarball (no registry access needed):
-
-```sh
-npm install --offline ./eleventy-plugin-hitsteps-0.1.0.tgz
 ```
 
 Then add the plugin to your Eleventy config. The package is pure ESM; both
@@ -60,6 +54,18 @@ If a page already carries a standard Hitsteps loader script (a manual
 install, with any site code), the plugin leaves that page alone instead of
 adding a second tracker. Prefer one install method per site: remove manual
 loaders from your templates when you enable the plugin.
+
+## Verify your first visit
+
+1. Rebuild with your normal Eleventy build command (for example,
+   `npx @11ty/eleventy`) and deploy the updated output.
+2. Open a deployed page and check its source for one executable Hitsteps
+   loader script. Loading the script alone does not confirm a visit.
+3. Visit the deployed site in a browser. If your account is awaiting trial
+   confirmation, check **Settings → Tracking code** for **First visit recorded**
+   within seven days of signup. If the seven days have elapsed, activate your
+   trial and check a fresh visit in the dashboard. If you already have dashboard
+   access, check your visit there.
 
 ## Options
 
