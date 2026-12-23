@@ -120,7 +120,11 @@ export function buildLoaderUrl(siteCode) {
  * @returns {string} executable <script> element
  */
 export function wrapLoaderScript(loaderScript) {
-  return '<script>' + loaderScript + '</script>';
+  // data-cfasync="false" opts the tag out of Cloudflare Rocket Loader, which
+  // would otherwise defer the loader and lose visitors who leave early.
+  // hasStandardLoader's <script\b[^>]*> regex still matches this tag, so
+  // manual-install de-duplication keeps working.
+  return '<script data-cfasync="false">' + loaderScript + '</script>';
 }
 
 /**

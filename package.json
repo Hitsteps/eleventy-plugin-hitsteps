@@ -1,6 +1,6 @@
 {
   "name": "eleventy-plugin-hitsteps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Hitsteps web analytics plugin for Eleventy. Adds the Hitsteps tracking loader (SPA-aware) to every HTML page with one option.",
   "type": "module",
   "main": "./index.js",
@@ -23,7 +23,7 @@
     "type": "git",
     "url": "git+https://github.com/Hitsteps/eleventy-plugin-hitsteps.git"
   },
-  "homepage": "https://github.com/Hitsteps/eleventy-plugin-hitsteps#readme",
+  "homepage": "https://www.hitsteps.com/plugin/?type=eleventy",
   "bugs": {
     "url": "https://github.com/Hitsteps/eleventy-plugin-hitsteps/issues"
   },

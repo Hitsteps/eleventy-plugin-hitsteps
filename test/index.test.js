@@ -109,7 +109,8 @@ test('buildLoaderScript matches the official loader shape', () => {
 
 test('wrapLoaderScript makes the loader an executable script element', () => {
   const element = wrapLoaderScript(buildLoaderScript(CODE));
-  assert.ok(element.startsWith('<script>'));
+  // The element carries the Cloudflare Rocket Loader opt-out.
+  assert.ok(element.startsWith('<script data-cfasync="false">'));
   assert.ok(element.endsWith('</script>'));
   assert.ok(element.includes("hstc.src='" + TRACKER_URL + "'"));
   assert.ok(element.includes('hstc.async=true'));
@@ -184,12 +185,12 @@ test('transform injects exactly one executable loader script into an HTML page',
   const cfg = stubConfig();
   hitsteps(cfg, { siteCode: CODE });
   const out = runTransform(cfg.transforms[0], FULL_HTML, '/site/index.html');
-  const scripts = out.match(/<script>[\s\S]*?<\/script>/g) || [];
+  const scripts = out.match(/<script\b[^>]*>[\s\S]*?<\/script>/g) || [];
   assert.equal(scripts.length, 1, 'exactly one script element');
   assert.ok(scripts[0].includes(TRACKER_URL));
   assert.ok(scripts[0].includes('hstc.async=true'));
   const headEnd = out.indexOf('</head>');
-  assert.ok(out.indexOf('<script>') < headEnd, 'loader script must sit inside <head>');
+  assert.ok(out.indexOf('<script data-cfasync="false">') < headEnd, 'loader script must sit inside <head>');
   assert.ok(out.startsWith('<!doctype html>'));
 });
 
@@ -197,7 +198,7 @@ test('transform prepends an executable loader script to fragments', () => {
   const cfg = stubConfig();
   hitsteps(cfg, { siteCode: CODE });
   const out = runTransform(cfg.transforms[0], '<p>fragment</p>', '/site/fragment.html');
-  assert.ok(out.startsWith('<script>'), 'fragment gets the script element first');
+  assert.ok(out.startsWith('<script data-cfasync="false">'), 'fragment gets the script element first');
   assert.ok(out.endsWith('<p>fragment</p>'));
   assert.equal(hasStandardLoader(out), true);
 });
@@ -210,7 +211,7 @@ test('transform injects even when the page mentions the tracker URL as text', ()
     '<p>Docs: https://hitsteps.dev/code?code=' + CODE + '</p></body>',
   );
   const out = runTransform(cfg.transforms[0], withText, '/site/docs.html');
-  const scripts = out.match(/<script>[\s\S]*?<\/script>/g) || [];
+  const scripts = out.match(/<script\b[^>]*>[\s\S]*?<\/script>/g) || [];
   assert.equal(scripts.length, 1, 'URL text must not suppress injection');
   assert.ok(out.includes('<p>Docs: https://hitsteps.dev/code?code=' + CODE + '</p>'));
 });
@@ -235,7 +236,7 @@ test('transform does not stack a loader on repeated application', () => {
   const once = runTransform(entry, FULL_HTML, '/site/index.html');
   const twice = runTransform(entry, once, '/site/index.html');
   assert.equal(twice, once);
-  const scripts = twice.match(/<script>[\s\S]*?<\/script>/g) || [];
+  const scripts = twice.match(/<script\b[^>]*>[\s\S]*?<\/script>/g) || [];
   assert.equal(scripts.length, 1);
 });
 
